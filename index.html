@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SKINBOT AI</title>
+
+    <style>
+        body {
+            background: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .container {
+            background: pink;
+            width: 85%;
+            max-width: 5000px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 20px;
+        }
+
+        h1 {
+            color: #ffffff;
+        }
+
+        input, button {
+            padding: 20px;
+            margin: 10px;
+            border-radius: 8px;
+        }
+
+        button {
+            background: baby blue;
+            color: pink;
+            border: none;
+            cursor: pointer;
+        }
+
+        .response {
+            background: white;
+            padding: 25px;
+            border-radius: 1000px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌿 DERM.DOC NAIVEE </h1>
+
+    <p>'Your Smart Skincare Assistant is here for help !
+            pls ask ur concerns 😊 '</p>
+
+    <h3>Ask SKINBOT</h3>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="message"
+            placeholder="Ask your skincare question..."
+            required
+        >
+
+        <button type="submit">Send</button>
+
+    </form>
+
+    <h3>Upload Skin Image</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input
+            type="file"
+            name="image"
+            accept="image/*"
+            required
+        >
+
+        <button type="submit">Upload Image</button>
+
+    </form>
+
+    {% if response %}
+        <div class="response">
+            <h3>SKINBOT says:</h3>
+            <p>{{ response }}</p>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
