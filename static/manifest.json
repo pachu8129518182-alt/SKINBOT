@@ -1,0 +1,17 @@
+{
+  "name": "SKINBOT AI",
+  "short_name": "SKINBOT",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eaf7ed",
+  "theme_color": "#23834b",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
