@@ -1,32 +1,40 @@
+import os
+from openai import OpenAI
+
 def get_response(message):
 
-    message = message.lower()
+    api_key = os.getenv("OPENAI_API_KEY")
 
-    if "pimple" in message or "acne" in message:
-        return ("Pimples can have several causes. "
-            "Use gentle skincare and avoid squeezing them. "
-            "A dermatologist can help with persistent acne.")
+    if not api_key:
+        return "SKINBOT AI is not connected yet. Please try again later."
 
-    elif "blackhead" in message:
-        return ("Blackheads are common. "
-            "Use gentle cleansing and avoid scrubbing.")
+    try:
+        client = OpenAI(api_key=api_key)
 
-    elif "dry skin" in message:
-        return ("A gentle, fragrance-free moisturiser "
-            "may help with dry skin.")
+        response = client.responses.create(
+            model="gpt-4.1-mini",
+            instructions="""
+            You are SKINBOT, a friendly skincare information assistant.
 
-    elif "sunscreen" in message:
-        return ("Use broad-spectrum SPF 30 or higher "
-            "and reapply as directed.")
-    elif "else" in message:
-        return "wash your face in clean little cold water in the morning.I hope it will help to clean your face and reduce your skin problems"
+            - Answer skincare questions in simple language.
+            - Explain common skin concerns.
+            - Give general skincare education.
+            - Be polite and supportive.
+            - Never diagnose skin diseases.
+            - Never prescribe medicines or treatments.
+            - Recommend consulting a qualified dermatologist
+              for persistent or concerning skin problems.
+            - Do not claim certainty about medical conditions.
+            - Keep answers clear and concise.
+            """,
+            input=message,
+            max_output_tokens=300
+        )
 
+        return response.output_text
 
-    elif "hello" in message or "hi" in message:
-        return "Hello! 🌿 Welcome to SKINBOT. How can I help?"
-    elif "Thank you" in message or "owe"in message:
-        return "welcome soo much . glad i could help .Any more concerns?"
-
-    else:
-        return ("Ops i couldn't get you "
-            "Tell me again.")
+    except Exception:
+        return (
+            "Sorry! SKINBOT AI is temporarily unavailable. "
+            "Please try again later."
+        )
