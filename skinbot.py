@@ -33,8 +33,6 @@ def get_response(message):
 
         return response.output_text
 
-    except Exception:
-        return (
-            "Sorry! SKINBOT AI is temporarily unavailable. "
-            "Please try again later."
-        )
+    except Exception as e:
+    print("SKINBOT ERROR:", repr(e))
+    return "SKINBOT ERROR: " + str(e)
