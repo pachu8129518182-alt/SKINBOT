@@ -100,7 +100,9 @@
 <div class="container">
 
     <h1>DERM DOC AI ASSISTANT NAVIEE</h1>
-
+<button id="installButton" style="display:none;">
+    📱 Install SKINBOT App
+</button>
     <p>Your Smart Skincare Assistant is here to help! 😊</p>
 
     <div class="section">
@@ -202,7 +204,25 @@
         }
 
     });
-</script>
+<script>
+let installPrompt;
 
-</body>
+const installButton = document.getElementById("installButton");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.style.display = "inline-block";
+});
+
+installButton.addEventListener("click", async () => {
+    if (!installPrompt) return;
+
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+
+    installPrompt = null;
+    installButton.style.display = "none";
+});
+</script>
 </html>
